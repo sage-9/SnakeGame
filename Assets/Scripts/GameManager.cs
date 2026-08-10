@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
@@ -5,12 +6,39 @@ public class GameManager : MonoBehaviour
     public GameObject fruitPrefab;
     public Transform[] Bounds = new Transform[2];
     public float safetyRadius;
-
     Vector2 _fruitPos;
+    List<GameObject> _fruitList = new List<GameObject>();
+    int _availableFruits;
 
     void Awake()
     {
-        InvokeRepeating("SpawnFruit",1.5f,1.0f);
+        PopulateList(); 
+        InvokeRepeating("SpawnFruit",5,3);       
+    }
+
+    void Start()
+    {
+        SnakeManager.eatFruit+=DeactivateFruit;
+    }
+    void PopulateList()
+    {
+        for(int i = 0;i < 3;i++)
+        {
+            GameObject fruit = Instantiate(fruitPrefab,transform.position,transform.rotation);
+            _fruitList.Add(fruit);
+            DeactivateFruit(fruit);
+        }
+    }
+
+    void ActivateFruit(GameObject fruit)
+    {
+        fruit.SetActive(true);
+        _availableFruits-=1;       
+    }
+    void DeactivateFruit(GameObject fruit)
+    {
+        fruit.SetActive(false);
+        _availableFruits+=1;
     }
 
     void GetRandomPos()
@@ -22,21 +50,32 @@ public class GameManager : MonoBehaviour
         float yPos =Random.Range(0,verticalRange);
 
         _fruitPos = new Vector2(xPos+Bounds[0].position.x,yPos+Bounds[1].position.y);
-        Debug.Log(_fruitPos.x + "," +_fruitPos.y);
     }
 
+    bool CheckIsValidPos(Vector2 Pos)
+    {
+        return Physics2D.OverlapCircle(Pos,safetyRadius);      
+    }
     void SpawnFruit()
     {
-        //pick random position
-        GetRandomPos();
-        //Check if position is valid
-         //if no pick another position
-        if(Physics.CheckSphere(_fruitPos,safetyRadius)) SpawnFruit();
-        else
+        if(_availableFruits <= 0) return;
+
+        do
         {
-              //if yes Instantiate fruit
-            Instantiate(fruitPrefab,_fruitPos,transform.rotation);
+          GetRandomPos();  
         }
+        while(CheckIsValidPos(_fruitPos));
         
+        foreach(var fruit in _fruitList)
+        {
+            if(!fruit.activeSelf)
+            {
+                fruit.transform.position = _fruitPos;
+                ActivateFruit(fruit);
+                return;                
+            }
+        }        
     }
+
 }
+

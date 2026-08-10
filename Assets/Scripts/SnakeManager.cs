@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -14,6 +15,7 @@ public class SnakeManager : MonoBehaviour
     public List<GameObject> snakeBody;
     public List<Vector3> PositionHistory;
     float _horizontalInput;
+    public static event Action<GameObject> eatFruit;
 
 
     void Awake()
@@ -79,5 +81,12 @@ public class SnakeManager : MonoBehaviour
     {
         if(PositionHistory.Count()-1 > snakeBody.Count()) PositionHistory.RemoveAt(PositionHistory.Count-1);
     }
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if(other.gameObject.CompareTag("Fruit")) eatFruit.Invoke(other.gameObject);        
+    }
+
 }
+
 
