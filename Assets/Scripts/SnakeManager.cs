@@ -5,18 +5,16 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 public class SnakeManager : MonoBehaviour
 {
-    public int speed;
-    public float bodyPartSpeed;
-    public float rotateSpeed;
-    public float gap;
-    public GameObject snakeBodyPrefab;
-    public List<GameObject> snakeBody;
-    public List<Vector3> positionHistory;
+    [SerializeField] int speed;
+    [SerializeField] float bodyPartSpeed;
+    [SerializeField] float rotateSpeed;
+    [SerializeField] float gap;
+    [SerializeField] GameObject snakeBodyPrefab;
+    List<GameObject> snakeBody = new List<GameObject>();
+    List<Vector3> positionHistory = new List<Vector3>();
     float _horizontalInput;
-    public static event Action<GameObject> EatFruit;
 
-
-    void Awake()
+    void Start()
     {
         GrowSnake();
         GrowSnake();
@@ -56,7 +54,7 @@ public class SnakeManager : MonoBehaviour
         if(!(Vector3.Distance(transform.position,positionHistory[0]) >= gap))return;
         positionHistory.Insert(0,transform.position);        
     }
-    void GrowSnake()
+    public void GrowSnake()
     {
         Transform part = snakeBody.Count > 0 ? snakeBody[snakeBody.Count-1].transform : transform;
         var bodyPart = Instantiate(snakeBodyPrefab,part.position,part.rotation);
@@ -79,16 +77,6 @@ public class SnakeManager : MonoBehaviour
     {
         if(positionHistory.Count()-1 > snakeBody.Count()) positionHistory.RemoveAt(positionHistory.Count-1);
     }
-
-    void OnTriggerEnter2D(Collider2D other)
-    {
-        if(other.gameObject.CompareTag("Fruit"))
-        {
-            EatFruit?.Invoke(other.gameObject);
-            GrowSnake();
-        }
-    }
-
 }
 
 

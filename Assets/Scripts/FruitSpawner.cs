@@ -5,14 +5,15 @@ using Random = UnityEngine.Random;
 
 public class FruitSpawner : MonoBehaviour
 {
-   public GameObject fruitPrefab;
+    public static FruitSpawner Instance;
+
+    public GameObject fruitPrefab;
     public Transform[] bounds = new Transform[2];
     public float safetyRadius;
     private Vector2 _fruitPos;
     private List<GameObject> _fruitList = new List<GameObject>();
     private int _availableFruits;
     
-    public static event Action AddScore;
 
     void Awake()
     {
@@ -22,30 +23,29 @@ public class FruitSpawner : MonoBehaviour
 
     void Start()
     {
-        SnakeManager.EatFruit+=DeactivateFruit;
-        SnakeManager.EatFruit += o => AddScore?.Invoke();
+        Fruit.OnEatFruit+=DeactivateFruit;
     }
+
     void PopulateList()
     {
         for(int i = 0;i < 3;i++)
         {
             GameObject fruit = Instantiate(fruitPrefab,transform.position,transform.rotation);
             _fruitList.Add(fruit);
-            DeactivateFruit(fruit);
+            fruit.SetActive(false);
+            _availableFruits++;
         }
     }
 
-    void ActivateFruit(GameObject fruit)
+    public void ActivateFruit(GameObject fruit)
     {
         fruit.SetActive(true);
         _availableFruits-=1;       
     }
-    void DeactivateFruit(GameObject fruit)
+    public void DeactivateFruit(GameObject Player)
     {
-        fruit.SetActive(false);
         _availableFruits+=1;
     }
-
     void GetRandomPos()
     {
         float horizontalRange = Mathf.Abs(bounds[0].position.x - bounds[1].position.x);
@@ -82,8 +82,9 @@ public class FruitSpawner : MonoBehaviour
         }        
     }
 
-    private void OnDisable()
+    void OnDisable()
     {
-        SnakeManager.EatFruit -= DeactivateFruit;
+        Fruit.OnEatFruit-=DeactivateFruit;        
     }
 }
+

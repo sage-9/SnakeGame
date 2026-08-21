@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 927179100640374160}
   - component: {fileID: 7267586496232006543}
   - component: {fileID: 2965273272803215748}
+  - component: {fileID: 4963451112546900867}
   m_Layer: 0
   m_Name: Fruit
   m_TagString: Fruit
@@ -129,3 +130,15 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.5
+--- !u!114 &4963451112546900867
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9199271920234754085}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b5d103cfa3e47cea23cbbd0d12e0315, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Fruit
