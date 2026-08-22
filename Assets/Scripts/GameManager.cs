@@ -7,6 +7,8 @@ public class GameManager : MonoBehaviour
     public GameState gameState;
 
     [SerializeField] private float maxTime;
+
+
     bool _isPaused;
     private float _currentTime;
     
@@ -36,14 +38,6 @@ public class GameManager : MonoBehaviour
             {
                 break;
             }
-        }
-    }
-    
-    void RunTimer()
-    {
-        if (!_isPaused)
-        {
-            _currentTime -= Time.deltaTime;
         }
     }
 }

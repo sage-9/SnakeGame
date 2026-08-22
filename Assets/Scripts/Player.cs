@@ -15,8 +15,9 @@ public class Player : MonoBehaviour
         Fruit.OnEatFruit+=OnEatFruit;      
     }
 
-    void OnEatFruit(GameObject fruit)
+    void OnEatFruit(GameObject player)
     {
+        if(player != gameObject ) return;
         snake.GrowSnake();
         scoreHandler.AddScore();
     }
