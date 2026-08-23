@@ -5,14 +5,18 @@ using UnityEngine.Events;
 public class ScoreUI : MonoBehaviour
 {
     [SerializeField] TMP_Text scoreText;
+    public ScoreHandler scoreReference;
+    private int _score;
 
     void Start()
     {
         ScoreHandler.OnScoreChanged+=UpdateScoreUI; 
     }
 
-    void UpdateScoreUI(int newScore)
+    void UpdateScoreUI()
     {
-        scoreText.text = scoreText.text = $"Score: {newScore}";
+        _score= scoreReference.Score;
+        
+        scoreText.text = $"Score: {_score}";
     }
 }
