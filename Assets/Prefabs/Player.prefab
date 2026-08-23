@@ -201,7 +201,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SnakeManager
   speed: 10
   bodyPartSpeed: 10
-  rotateSpeed: 180
+  rotateSpeed: 300
   gap: 0.5
   snakeBodyPrefab: {fileID: 9199271920234754085, guid: 8d7913bd1557e139e870c264f391c2c8, type: 3}
 --- !u!114 &8147873590841764410

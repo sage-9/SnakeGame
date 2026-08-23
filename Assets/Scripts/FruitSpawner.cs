@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UIElements;
 using Random = UnityEngine.Random;
 
 public class FruitSpawner : MonoBehaviour
@@ -8,9 +9,12 @@ public class FruitSpawner : MonoBehaviour
     public static FruitSpawner Instance;
 
     public GameObject fruitPrefab;
-    public Transform[] bounds = new Transform[2];
+    [SerializeField] private float horizontalRange;
+    [SerializeField] private float verticalRange;
     public float safetyRadius;
-    private Vector2 _fruitPos;
+
+    private Collider2D trigger;
+    private Vector2 _fruitPos = new Vector2();
     private List<GameObject> _fruitList = new List<GameObject>();
     private int _availableFruits;
     
@@ -18,7 +22,8 @@ public class FruitSpawner : MonoBehaviour
     void Awake()
     {
         PopulateList(); 
-        InvokeRepeating(nameof(SpawnFruit),5,3);       
+        InvokeRepeating(nameof(SpawnFruit),5,3);     
+        trigger = GetComponent<Collider2D>();  
     }
 
     void Start()
@@ -48,18 +53,17 @@ public class FruitSpawner : MonoBehaviour
     }
     void GetRandomPos()
     {
-        float horizontalRange = Mathf.Abs(bounds[0].position.x - bounds[1].position.x);
-        float verticalRange = Mathf.Abs(bounds[0].position.y - bounds[1].position.y);
-
-        float xPos = Random.Range(0,horizontalRange);
-        float yPos =Random.Range(0,verticalRange);
-
-        _fruitPos = new Vector2(xPos+bounds[0].position.x,yPos+bounds[1].position.y);
+        float horizontalPos = Random.Range(-horizontalRange,horizontalRange);
+        float verticalPos = Random.Range(-verticalRange,verticalRange);
+        _fruitPos.x = horizontalPos;
+        _fruitPos.y = verticalPos;
     }
 
     bool CheckIsValidPos(Vector2 pos)
     {
-        return Physics2D.OverlapCircle(pos,safetyRadius);      
+        Collider2D hit = Physics2D.OverlapPoint(pos);
+        if(hit != trigger) return false;
+        return true; 
     }
     void SpawnFruit()
     {
@@ -69,7 +73,7 @@ public class FruitSpawner : MonoBehaviour
         {
           GetRandomPos();  
         }
-        while(CheckIsValidPos(_fruitPos));
+        while(!CheckIsValidPos(_fruitPos));
         
         foreach(var fruit in _fruitList)
         {
