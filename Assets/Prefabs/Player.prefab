@@ -186,7 +186,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
   scoreHandler: {fileID: 0}
-  snake: {fileID: 0}
+  snakeManager: {fileID: 0}
 --- !u!114 &1052947033244260661
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -199,11 +199,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 77b2924adcade6b0d8aaf955963d7399, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SnakeManager
-  speed: 10
-  bodyPartSpeed: 10
-  rotateSpeed: 300
-  gap: 0.5
-  snakeBodyPrefab: {fileID: 9199271920234754085, guid: 8d7913bd1557e139e870c264f391c2c8, type: 3}
+  snakeStats: {fileID: 11400000, guid: 2f19005782cceae10ab7749152157fc6, type: 2}
 --- !u!114 &8147873590841764410
 MonoBehaviour:
   m_ObjectHideFlags: 0

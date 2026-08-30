@@ -4,7 +4,7 @@ using UnityEngine;
 public class Fruit : MonoBehaviour
 {
     public static event Action<GameObject> OnEatFruit;
-   void OnTriggerEnter2D(Collider2D other)
+    void OnTriggerEnter2D(Collider2D other)
     {
         if(other.gameObject.GetComponent<Player>() != null)
         {

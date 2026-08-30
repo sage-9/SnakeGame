@@ -1,5 +1,6 @@
 using System;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class ScoreHandler : MonoBehaviour
@@ -25,8 +26,20 @@ public class ScoreHandler : MonoBehaviour
     {
         player = GetComponent<Player>();
     }
+    void Start()
+    {
+        GameManager.OnGameStateChanged += InitializeScore;
+    }
     public void AddScore()
     {
         Score += scoreIncrement;
     }
+    void InitializeScore(GameState state)
+    {
+        if (state == GameState.Initialise)
+        {
+            Score = 0;
+        }
+    }
+
 }

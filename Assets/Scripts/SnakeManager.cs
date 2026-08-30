@@ -4,17 +4,18 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 public class SnakeManager : MonoBehaviour
-{
-    [SerializeField] int speed;
-    [SerializeField] float bodyPartSpeed;
-    [SerializeField] float rotateSpeed;
-    [SerializeField] float gap;
-    [SerializeField] GameObject snakeBodyPrefab;
+{   
+    [SerializeField] private SnakeStats snakeStats;
+    int speed => snakeStats.speed;
+    float rotateSpeed => snakeStats.rotateSpeed;
+    float gap => snakeStats.gap;
+    GameObject snakeBodyPrefab => snakeStats.snakeBodyPrefab;
+    float bodyPartSpeed => snakeStats.bodyPartSpeed;
     List<GameObject> snakeBody = new List<GameObject>();
     List<Vector3> positionHistory = new List<Vector3>();
     float _horizontalInput;
 
-    void Start()
+    void Awake()
     {
         GrowSnake();
         GrowSnake();

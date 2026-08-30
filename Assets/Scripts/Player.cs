@@ -3,10 +3,10 @@ using UnityEngine;
 public class Player : MonoBehaviour
 {
     [SerializeField] private ScoreHandler scoreHandler;
-    [SerializeField] private SnakeManager snake;
+    [SerializeField] private SnakeManager snakeManager;
     private void Awake()
     {
-        snake = GetComponent<SnakeManager>();
+        snakeManager = GetComponent<SnakeManager>();
         scoreHandler = GetComponent<ScoreHandler>();
     }
 
@@ -18,7 +18,7 @@ public class Player : MonoBehaviour
     void OnEatFruit(GameObject player)
     {
         if(player != gameObject ) return;
-        snake.GrowSnake();
+        snakeManager.GrowSnake();
         scoreHandler.AddScore();
     }
 
