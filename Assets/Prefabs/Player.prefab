@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 3557219842730370167}
   - component: {fileID: 1052947033244260661}
   - component: {fileID: 8147873590841764410}
+  - component: {fileID: 2313292988980593403}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -36,6 +37,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7974519683439501747}
+  - {fileID: 3303129840754182085}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2816674274825326846
@@ -50,7 +52,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInput
-  m_Actions: {fileID: -944628639613478452, guid: c11fd14affd852e35a604c466d3cb7a4, type: 3}
+  m_Actions: {fileID: -944628639613478452, guid: 0b8471134ee9c2a409fa0f364cca96d7, type: 3}
   m_NotificationBehavior: 2
   m_UIInputModule: {fileID: 0}
   m_DeviceLostEvent:
@@ -77,13 +79,17 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-    m_ActionId: 363f2d9e-b0ed-4dad-b591-d6fe9b553073
-    m_ActionName: Player/Movement
+    m_ActionId: 1ceaa83c-ef1e-4b5d-be16-da29f37a8c3e
+    m_ActionName: 'Player/Movement[/DualShock4GamepadHID/dpad/left,/DualShock4GamepadHID/dpad/right,/Keyboard/leftArrow,/Keyboard/rightArrow,/Keyboard/a,/Keyboard/d,/DualShock4GamepadHID/leftStick/left,/DualShock4GamepadHID/leftStick/right]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: c5eeade6-941b-43a1-8d58-c3c06db952a4
+    m_ActionName: 'UI/Navigation[/Keyboard/upArrow,/Keyboard/downArrow,/Keyboard/leftArrow,/Keyboard/rightArrow,/Keyboard/w,/Keyboard/s,/Keyboard/a,/Keyboard/d,/DualShock4GamepadHID/dpad/up,/DualShock4GamepadHID/dpad/down,/DualShock4GamepadHID/dpad/left,/DualShock4GamepadHID/dpad/right,/DualShock4GamepadHID/leftStick/up,/DualShock4GamepadHID/leftStick/down,/DualShock4GamepadHID/leftStick/left,/DualShock4GamepadHID/leftStick/right]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1052947033244260661}
-        m_TargetAssemblyTypeName: SnakeManager, Assembly-CSharp
-        m_MethodName: GrowSnakeInput
+      - m_Target: {fileID: 2313292988980593403}
+        m_TargetAssemblyTypeName: InputHandler, Assembly-CSharp
+        m_MethodName: GetConfirmInput
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -93,9 +99,41 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-    m_ActionId: a0efdac9-26ce-4ef5-83da-7c1795a19f0d
-    m_ActionName: 'Player/GrowSnake[/Keyboard/g]'
-  m_NeverAutoSwitchControlSchemes: 0
+    m_ActionId: 04399a84-5bc4-4048-b995-470757dda7fc
+    m_ActionName: 'UI/Confirm[/DualShock4GamepadHID/buttonSouth,/Keyboard/enter]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 3557219842730370167}
+        m_TargetAssemblyTypeName: Player, Assembly-CSharp
+        m_MethodName: PauseOrPlay
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: f58fea97-9a73-44eb-bb17-e6bac58e9ad4
+    m_ActionName: 'Player/Pause[/Keyboard/escape,/DualShock4GamepadHID/start]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 3557219842730370167}
+        m_TargetAssemblyTypeName: Player, Assembly-CSharp
+        m_MethodName: PauseOrPlay
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 2b84cf79-daa5-4007-9575-3085e26bd4b1
+    m_ActionName: 'UI/Resume[/DualShock4GamepadHID/start,/Keyboard/escape]'
+  m_NeverAutoSwitchControlSchemes: 1
   m_DefaultControlScheme: 
   m_DefaultActionMap: Player
   m_SplitScreenIndex: -1
@@ -185,8 +223,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 21273b7297cb48d0ba3a5939fd83c7d3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
-  scoreHandler: {fileID: 0}
-  snakeManager: {fileID: 0}
 --- !u!114 &1052947033244260661
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -213,6 +249,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScoreHandler
   scoreIncrement: 3
+--- !u!114 &2313292988980593403
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3880524953853377748}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bad9c134c8a512bee975ab537c36afad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InputHandler
 --- !u!1 &5476847290517640093
 GameObject:
   m_ObjectHideFlags: 0
@@ -239,11 +287,11 @@ Transform:
   m_GameObject: {fileID: 5476847290517640093}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.35999966, z: 0}
+  m_LocalPosition: {x: 0, y: 0.35, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 7974519683439501747}
+  m_Father: {fileID: 4660638375278888931}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &2610141534859459396
 SpriteRenderer:
@@ -334,8 +382,7 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 3303129840754182085}
+  m_Children: []
   m_Father: {fileID: 4660638375278888931}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &134690331100081042

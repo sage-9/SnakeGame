@@ -1,9 +1,13 @@
+using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Player : MonoBehaviour
 {
-    [SerializeField] private ScoreHandler scoreHandler;
-    [SerializeField] private SnakeManager snakeManager;
+    private ScoreHandler scoreHandler;
+    private SnakeManager snakeManager;
+    private PlayerInput playerInput;
+    public static event Action OnPauseInput;
     private void Awake()
     {
         snakeManager = GetComponent<SnakeManager>();
@@ -12,9 +16,18 @@ public class Player : MonoBehaviour
 
     void Start()
     {
-        Fruit.OnEatFruit+=OnEatFruit;      
-    }
+        Fruit.OnEatFruit+=OnEatFruit; 
+    } 
 
+    public void PauseOrPlay(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            OnPauseInput?.Invoke();
+        }
+    }  
+
+    
     void OnEatFruit(GameObject player)
     {
         if(player != gameObject ) return;
@@ -26,5 +39,5 @@ public class Player : MonoBehaviour
     {
         Fruit.OnEatFruit-=OnEatFruit;        
     }
+
 }
-    

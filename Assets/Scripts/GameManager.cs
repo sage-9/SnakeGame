@@ -1,5 +1,7 @@
 using System;
+using System.Collections;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class GameManager : MonoBehaviour
 {
@@ -14,13 +16,11 @@ public class GameManager : MonoBehaviour
             OnGameStateChanged?.Invoke(_gameState);
         }
     }
-
     public static event Action<float> OnTimeChanged;
     public static event Action<GameState> OnGameStateChanged;
     [SerializeField] private float maxTime;
     [SerializeField] private SnakeStats snakeStats;
 
-    bool _isPaused;
     private float _currentTime;
     public float CurrentTime
     {
@@ -32,53 +32,123 @@ public class GameManager : MonoBehaviour
         }
     }
     
+    void Awake()
+    {        
+        if (Instance == null) Instance = this;
+        else
+        {
+            Destroy(gameObject);
+            return;
+        }
+    }
+    void Start()
+    {
+        InputHandler.OnConfirmInput += SwitchToInitialiseState;
+        Player.OnPauseInput += SwitchStateToPauseOrPlay;
+        SwitchState(GameState.Lobby);
+
+    }
+
+    void Update()
+    {
+        RunTimer();        
+    }
     void SwitchState(GameState newState)
     {
         switch (newState)
         {
             case GameState.Lobby:
             {
+                //Enable UiControls   
+                snakeStats.speed = 0;
                 //Show Lobby UI
-                //wait for players to join
+                //wait for players to join  
                 break;
             }
             case GameState.Initialise:
             {
+                //close Lobby - handled by PlayerManager
                 //Initialise Timer
-                _currentTime = maxTime;
-                //Initialise Player Score
-                //stop Players from Joining
+                CurrentTime = maxTime;
+                //Initialise Player Score - handled by ScoreHandler
                 //wait for Start Input
-                
+                StartCoroutine(StartGameAfterDelay(1f));                             
                 break;
             }
             case GameState.Play:
             {
-                
+                //Start Timer - handled by RunTimer()
+                //Enable Player Controls -- handled by Player.cs
+                snakeStats.speed = snakeStats.DefaultSpeed;
+                snakeStats.rotateSpeed = snakeStats.DefaultRotateSpeed;
+                snakeStats.bodyPartSpeed = snakeStats.DefaultBodyPartSpeed;                
                 break;
             }
             case GameState.Pause:
             {
+                snakeStats.speed = 0;
+                snakeStats.rotateSpeed = 0;
+                snakeStats.bodyPartSpeed = 0;
+                //Disable Player Controls -- handled by Player.cs
+                //Show Pause UI
                 break;
             }
             case GameState.End:
             {
+                //Disable Player Controls -- handled by Player.cs
+                snakeStats.speed = 0;
+                snakeStats.rotateSpeed = 0;
+                snakeStats.bodyPartSpeed = 0;
+                //Show End Game UI
+                
                 break;
             }
         }
-        _gameState = newState;       
+        GameState = newState; 
+        Debug.Log($"Game State changed to: {_gameState}");      
+    }
+
+    void SwitchToInitialiseState()
+    {
+        if (GameState == GameState.Lobby)
+        {
+            SwitchState(GameState.Initialise);
+        }
+    }
+    private void SwitchStateToPauseOrPlay()
+    {
+        if (GameState == GameState.Play)
+        {
+            SwitchState(GameState.Pause);
+        }
+        else if (GameState == GameState.Pause)
+        {
+            SwitchState(GameState.Play);
+        }
+    }
+    IEnumerator StartGameAfterDelay(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+        SwitchState(GameState.Play);
     }
     void RunTimer()
     {
-        if (_gameState == GameState.Play)
+        if (GameState == GameState.Play)
         {
-            _currentTime -= Time.deltaTime;
-            if (_currentTime <= 0)
+            CurrentTime -= Time.deltaTime;
+            if (CurrentTime <= 0)
             {
-                _gameState = GameState.End;
+                SwitchState(GameState.End);
             }
         }
     }
+
+    void OnDisable()
+    {
+        InputHandler.OnConfirmInput -= SwitchToInitialiseState;   
+        Player.OnPauseInput -= SwitchStateToPauseOrPlay;  
+    }
+
 }
 
 

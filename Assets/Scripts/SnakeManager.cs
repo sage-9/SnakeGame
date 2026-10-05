@@ -15,12 +15,16 @@ public class SnakeManager : MonoBehaviour
     List<Vector3> positionHistory = new List<Vector3>();
     float _horizontalInput;
 
+    bool isInitialised;
+
     void Awake()
     {
-        GrowSnake();
-        GrowSnake();
-        GrowSnake();
         positionHistory.Add(transform.position);        
+    }
+
+    void Start()
+    {
+        GameManager.OnGameStateChanged += InitialiseSnake;
     }
     
 
@@ -36,15 +40,6 @@ public class SnakeManager : MonoBehaviour
     {
         _horizontalInput=ctx.ReadValue<float>();    
     }
-
-    public void GrowSnakeInput(InputAction.CallbackContext ctx)
-    {
-        if (ctx.performed)
-        {
-            GrowSnake();                        
-        }       
-    }
-
     void MoveSnakeHead()
     {
         transform.position += transform.up * (speed * Time.deltaTime);
@@ -77,6 +72,22 @@ public class SnakeManager : MonoBehaviour
     void CleanUpPositionHistory()
     {
         if(positionHistory.Count()-1 > snakeBody.Count()) positionHistory.RemoveAt(positionHistory.Count-1);
+    }
+
+    void InitialiseSnake(GameState newState)
+    {
+        if (newState == GameState.Play && !isInitialised)
+        {
+            GrowSnake();
+            GrowSnake();
+            GrowSnake();
+            isInitialised = true;
+        }
+    }
+
+    void OnDisable()
+    {
+        GameManager.OnGameStateChanged -= InitialiseSnake;
     }
 }
 

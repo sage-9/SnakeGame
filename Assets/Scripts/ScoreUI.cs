@@ -19,4 +19,9 @@ public class ScoreUI : MonoBehaviour
         
         scoreText.text = $"Score: {_score}";
     }
+
+    void OnDisable()
+    {
+        ScoreHandler.OnScoreChanged-=UpdateScoreUI;        
+    }  
 }

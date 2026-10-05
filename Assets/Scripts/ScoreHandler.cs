@@ -41,5 +41,8 @@ public class ScoreHandler : MonoBehaviour
             Score = 0;
         }
     }
-
+    void OnDisable()
+    {
+        GameManager.OnGameStateChanged -= InitializeScore;
+    }  
 }

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: SnakeStats
   m_EditorClassIdentifier: Assembly-CSharp::SnakeStats
   speed: 10
+  DefaultSpeed: 10
   bodyPartSpeed: 11
   rotateSpeed: 300
   gap: 0.5
