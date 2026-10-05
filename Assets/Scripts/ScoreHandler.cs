@@ -1,6 +1,4 @@
 using System;
-using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class ScoreHandler : MonoBehaviour
@@ -22,10 +20,7 @@ public class ScoreHandler : MonoBehaviour
 
     [SerializeField] private int scoreIncrement = 3;
 
-    void Awake()
-    {
-        player = GetComponent<Player>();
-    }
+    
     void Start()
     {
         GameManager.OnGameStateChanged += InitializeScore;
